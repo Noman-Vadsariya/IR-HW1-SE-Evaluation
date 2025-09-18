@@ -1,0 +1,28 @@
+Yahoo vs Google (100 Queries)
+==================================================
+
+- Average percent overlap: 15.8% (1.58 out of 10 results are the same on average)
+- Average Spearman coefficient: -6.15 (very low, and negative)
+
+==================================================
+
+Observations:
+
+- Most queries have 0-2 overlaps; only a few have 4-6 overlaps.
+
+- Even when the same URLs appear, their ranks are often very different, leading to low or negative Spearman coefficients.
+  e.g. For "How do you figure sq ft for a house", both engines list Redfin and Zillow, but their positions differ, resulting in a low Spearman coefficient.
+
+- For factual queries, overlap is higher (e.g., Wikipedia, Britannica, official sites), but for subjective or ambiguous queries, overlap drops sharply.
+  e.g. For "What city is the iffel tower", both engines include Wikipedia and Britannica, though order may differ. For "You want to text dirty with your boyfriend what should you say", overlap is very low and the sites are quite different.
+
+- Some queries have 0 overlap, indicating very different algorithms or index priorities.
+  e.g. For "What is the punishment for vandalism in texas", the top 10 results from Google and Yahoo do not overlap at all.
+
+- Google results are more consistent and authoritative; Yahoo results are more diverse but sometimes less relevant.
+  e.g. For "What are the properties of C45 Steel", Google shows technical and standards sites, Yahoo includes more commercial and mixed-content pages.
+
+==================================================
+
+Summary:
+Yahoo's search results are much less similar to Google's, with low overlap and poor rank correlation. This means Yahoo surfaces a more diverse but less consistent set of results compared to Google's more authoritative and stable rankings. The quantitative metrics (average percent overlap and Spearman coefficient) clearly show that Yahoo and Google produce very different top 10 results for most queries.

@@ -7,43 +7,32 @@ Yahoo vs Google Search Results Analysis (100 Queries)
 - Average Spearman Coefficient: -6.15 (very low, often negative)
 - Many queries have 0 overlap; only a few have 4-6 overlaps.
 
-2. Specific Examples
---------------------
-- Query: "What city is the iffel tower"
-  - Google: Wikipedia, Britannica, official Eiffel Tower site, Paris tourism, etc.
-  - Yahoo: Wikipedia, Britannica, but also travel blogs and less authoritative sources.
-  - Overlap: Wikipedia and Britannica, but order differs.
-
-- Query: "How do you figure sq ft for a house"
-  - Google: Realtor.com, Bankrate, Zillow, HomeAdvisor, Redfin (all authoritative real estate sites).
-  - Yahoo: Redfin, Zillow, but also calculatorsoup.com, homeguides.sfgate.com, and some less-known blogs.
-  - Overlap: Redfin, Zillow, but Yahoo includes more calculators and blog-type sites.
-
-- Query: "You want to text dirty with your boyfriend what should you say"
-  - Google: badgirlsbible.com, cosmopolitan.com, yourtango.com, elitedaily.com (mainstream relationship advice sites).
-  - Yahoo: herway.net, wikihow.com, attractiondiary.com, bonobology.com (more diverse, some less mainstream).
-  - Overlap: Very low; different advice and relationship sites.
-
-- Query: "What is the radio code for a 2005 renault clio sport 182 cup"
-  - Google: cliosport.net, thestudentroom.co.uk, renaultsport.co.uk (forums, official, and enthusiast sites).
-  - Yahoo: ekayi.com, renault-radio-code.com, freeradiocodes.co.uk (more code generator and commercial sites).
-  - Overlap: Minimal; Yahoo surfaces more commercial/SEO sites.
-
-- Query: "What are the two photosynthesis"
-  - Google: bio.libretexts.org, khanacademy.org, livescience.com (educational/scientific sources).
-  - Yahoo: bio.libretexts.org, microbenotes.com, sciencing.com, but also more general science blogs.
-  - Overlap: bio.libretexts.org, but Yahoo includes more diverse science blogs.
-
 3. Trends and Observations
 --------------------------
-- Google consistently ranks Wikipedia, Britannica, .gov, .edu, and major news/reference sites at the top.
-- Yahoo is more likely to include aggregator sites, Q&A forums, commercial/SEO-optimized pages, and sometimes YouTube or blog links.
-- For factual queries, overlap is higher (e.g., Wikipedia, Britannica, official sites).
-- For subjective, ambiguous, or less common queries, overlap drops sharply and Yahoo's results are more varied.
-- Yahoo sometimes surfaces less relevant or more obscure sites, especially for niche queries.
-- Even when the same URLs appear, their ranks are often very different, leading to low or negative Spearman coefficients.
-- Some queries have 0 overlap, indicating very different algorithms or index priorities.
-- Google results are more consistent and authoritative; Yahoo results are more diverse but sometimes less relevant.
+  
+  Google consistently ranks Wikipedia, Britannica, .gov, .edu, and major news/reference sites at the top.  
+  _Example: For "What city is the iffel tower", Google shows Wikipedia, Britannica, and the official Eiffel Tower site in the top results._
+  
+  Yahoo is more likely to include aggregator sites, Q&A forums, commercial/SEO-optimized pages, and sometimes YouTube or blog links.  
+  _Example: For "What is the radio code for a 2005 renault clio sport 182 cup", Yahoo surfaces code generator and commercial sites, while Google shows more official and enthusiast forums._
+  
+  For factual queries, overlap is higher (e.g., Wikipedia, Britannica, official sites).  
+  _Example: For "What city is the iffel tower", both engines include Wikipedia and Britannica, though order may differ._
+  
+  For subjective, ambiguous, or less common queries, overlap drops sharply and Yahoo's results are more varied.  
+  _Example: For "You want to text dirty with your boyfriend what should you say", Google lists mainstream advice sites, Yahoo shows a wider mix including less mainstream blogs._
+  
+  Yahoo sometimes surfaces less relevant or more obscure sites, especially for niche queries.  
+  _Example: For "What are the two photosynthesis", Yahoo includes more general science blogs and less authoritative sources compared to Google._
+  
+  Even when the same URLs appear, their ranks are often very different, leading to low or negative Spearman coefficients.  
+  _Example: For "How do you figure sq ft for a house", both engines list Redfin and Zillow, but their positions differ, resulting in a low Spearman coefficient._
+  
+  Some queries have 0 overlap, indicating very different algorithms or index priorities.  
+  _Example: For "What is the punishment for vandalism in texas", the top 10 results from Google and Yahoo do not overlap at all._
+  
+  Google results are more consistent and authoritative; Yahoo results are more diverse but sometimes less relevant.  
+  _Example: For "What are the properties of C45 Steel", Google shows technical and standards sites, Yahoo includes more commercial and mixed-content pages._
 
 4. Additional Observations
 --------------------------
@@ -55,5 +44,3 @@ Yahoo vs Google Search Results Analysis (100 Queries)
 5. Summary
 ----------
 Yahoo and Google produce very different top 10 results for most queries. Google favors authoritative, high-quality sources, while Yahoo shows more diversity but sometimes less relevance. Overlap is low, and ranking correlation is poor, especially for non-factual queries.
-
-This analysis is based on the provided files: hw1.csv, search_results.json, and Google_Result2.json. For deeper insights, further domain authority or content quality analysis could be performed.

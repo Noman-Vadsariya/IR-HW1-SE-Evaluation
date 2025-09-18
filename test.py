@@ -115,9 +115,9 @@ class SearchEngineEvaluator:
         parsed_url = urllib.parse.urlparse(url)
         cleaned_url = f"{parsed_url.scheme}://{parsed_url.netloc}{parsed_url.path}"
         # Strip everything up to and including 'www.' if it exists
-        www_index = cleaned_url.find('www.')
+        www_index = cleaned_url.find('://')
         if www_index != -1:
-            cleaned_url = cleaned_url[www_index + 4:]
+            cleaned_url = cleaned_url[www_index + 3:]
         # Remove trailing slash if present (but not if it's just the domain)
         if cleaned_url.endswith('/') and len(cleaned_url) > 1:
             cleaned_url = cleaned_url.rstrip('/')
@@ -135,18 +135,19 @@ class SearchEngineEvaluator:
         target_map = {}
         for i in range(len(target)):
             # print(self.url_cleaner(target[i]))
-            target_map[self.url_cleaner(target[i])] = i
+            target_map[self.url_cleaner(target[i])] = i+1
         
         overlaps = 0
         diff = 0
         for i in range(len(predicted)):
             pred = self.url_cleaner(predicted[i])
+            print(self.url_cleaner(pred))
             if pred in target_map:
                 # found overlap
                 overlaps += 1
                 # get ranks
                 target_rank = target_map[pred]
-                predicted_rank = i
+                predicted_rank = i+1
                 # calculate score
                 diff += (target_rank - predicted_rank)**2
 
@@ -196,10 +197,10 @@ class SearchEngineEvaluator:
 
 #############Driver code############
 print("Google Search Results")
-SE = SearchEngine("https://search.yahoo.com/search?p=")
+# SE = SearchEngine("https://search.yahoo.com/search?p=")
 Eval = SearchEngineEvaluator()
 
-SE.bulk_search_results("input/100QueriesSet2.txt")
+# SE.bulk_search_results("input/100QueriesSet2.txt")
 
-Eval.evaluate("input/Google_Result2.json", "output/search_results.json")
+Eval.evaluate("input/Google_Result2.json", "output/hw1.json")
 ####################################    
