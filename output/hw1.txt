@@ -1,3 +1,4 @@
+==================================================
 Yahoo vs Google (100 Queries)
 ==================================================
 
@@ -30,20 +31,6 @@ Observations:
   
   e.g. For "What is the punishment for vandalism in texas", the top 10 results from Google and Yahoo do not overlap at all.
 
-  Conclusions drawn from the queries and their results:
-  
-  - Queries with zero overlap are often those where the topic is either highly specialized, region-specific, or open to multiple interpretations (e.g., legal penalties, niche technical details, or ambiguous advice).
-  
-  - For these queries, Google tends to return authoritative, official, or well-established sources (e.g., government/legal sites, technical standards, Wikipedia), while Yahoo frequently surfaces a mix of commercial, local, or less formal sites (e.g., law firm blogs, news articles, Q&A forums).
-  
-  - The lack of overlap reflects that Google and Yahoo prioritize different types of sources: Google emphasizes reliability and authority, while Yahoo offers broader diversity, including more ads, local businesses, and user-generated content.
-  
-  - In summary, zero-overlap queries highlight the contrast in search engine philosophy: Google's results are more uniform and reference-driven, Yahoo's are more varied and sometimes less predictable.
-
-- Google results are more consistent and authoritative; Yahoo results are more diverse but sometimes less relevant.
-
-  e.g. For "What are the properties of C45 Steel", Google shows technical and standards sites, Yahoo includes more commercial and mixed-content pages.
-
 ==================================================
 
 Summary:
@@ -52,7 +39,7 @@ Yahoo's search results are much less similar to Google's, with low overlap and p
 Notably, the Spearman coefficients are negative for almost all queries, except for 1-2 cases. This means that even when there is some overlap, the ranking order of shared results is usually very different between Google and Yahoo, indicating poor agreement in how the two engines prioritize results.
 
 
-**********************************************************************************************
+**************************************************
 Extra 
 ==================================================
 DuckDuckGo vs Google (100 Queries)
