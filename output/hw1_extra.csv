@@ -1,0 +1,202 @@
+Queries, Overlaps, Percent Overlap, Spearman Coefficient
+Query 1, 1, 10, 0
+
+Query 2, 0, 0, 0
+
+Query 3, 1, 10, 0
+
+Query 4, 5, 50, -6.5
+
+Query 5, 2, 20, -3.0
+
+Query 6, 1, 10, 0
+
+Query 7, 1, 10, 0
+
+Query 8, 0, 0, 0
+
+Query 9, 1, 10, 0
+
+Query 10, 2, 20, -15.0
+
+Query 11, 0, 0, 0
+
+Query 12, 1, 10, 0
+
+Query 13, 2, 20, -9.0
+
+Query 14, 2, 20, -15.0
+
+Query 15, 4, 40, -5.3
+
+Query 16, 4, 40, 0.5
+
+Query 17, 1, 10, 0
+
+Query 18, 0, 0, 0
+
+Query 19, 1, 10, 0
+
+Query 20, 1, 10, 0
+
+Query 21, 0, 0, 0
+
+Query 22, 0, 0, 0
+
+Query 23, 2, 20, 0.0
+
+Query 24, 1, 10, 0
+
+Query 25, 0, 0, 0
+
+Query 26, 2, 20, -4.0
+
+Query 27, 2, 20, -48.0
+
+Query 28, 0, 0, 0
+
+Query 29, 0, 0, 0
+
+Query 30, 0, 0, 0
+
+Query 31, 2, 20, -7.0
+
+Query 32, 1, 10, 0
+
+Query 33, 1, 10, 0
+
+Query 34, 1, 10, 0
+
+Query 35, 0, 0, 0
+
+Query 36, 1, 10, 0
+
+Query 37, 2, 20, -8.0
+
+Query 38, 3, 30, 0.75
+
+Query 39, 4, 40, 0.5
+
+Query 40, 1, 10, 0
+
+Query 41, 1, 10, 0
+
+Query 42, 1, 10, 0
+
+Query 43, 0, 0, 0
+
+Query 44, 1, 10, 0
+
+Query 45, 3, 30, -23.5
+
+Query 46, 2, 20, -16.0
+
+Query 47, 2, 20, -7.0
+
+Query 48, 0, 0, 0
+
+Query 49, 2, 20, -15.0
+
+Query 50, 4, 40, -2.7
+
+Query 51, 1, 10, 0
+
+Query 52, 3, 30, -6.25
+
+Query 53, 0, 0, 0
+
+Query 54, 0, 0, 0
+
+Query 55, 1, 10, 0
+
+Query 56, 0, 0, 0
+
+Query 57, 1, 10, 0
+
+Query 58, 0, 0, 0
+
+Query 59, 3, 30, -11.75
+
+Query 60, 1, 10, 0
+
+Query 61, 2, 20, -16.0
+
+Query 62, 2, 20, 0.0
+
+Query 63, 1, 10, 0
+
+Query 64, 0, 0, 0
+
+Query 65, 0, 0, 0
+
+Query 66, 0, 0, 0
+
+Query 67, 0, 0, 0
+
+Query 68, 3, 30, -6.5
+
+Query 69, 0, 0, 0
+
+Query 70, 1, 10, 0
+
+Query 71, 3, 30, -0.25
+
+Query 72, 1, 10, 0
+
+Query 73, 2, 20, -4.0
+
+Query 74, 3, 30, 0.5
+
+Query 75, 1, 10, 0
+
+Query 76, 1, 10, 0
+
+Query 77, 0, 0, 0
+
+Query 78, 1, 10, 0
+
+Query 79, 0, 0, 0
+
+Query 80, 3, 30, -4.25
+
+Query 81, 0, 0, 0
+
+Query 82, 0, 0, 0
+
+Query 83, 3, 30, -6.25
+
+Query 84, 0, 0, 0
+
+Query 85, 0, 0, 0
+
+Query 86, 2, 20, -1.0
+
+Query 87, 0, 0, 0
+
+Query 88, 3, 30, -0.25
+
+Query 89, 3, 30, 0.5
+
+Query 90, 3, 30, 0.25
+
+Query 91, 0, 0, 0
+
+Query 92, 3, 30, -12.25
+
+Query 93, 2, 20, -84.0
+
+Query 94, 6, 60, -0.8285714285714285
+
+Query 95, 0, 0, 0
+
+Query 96, 0, 0, 0
+
+Query 97, 1, 10, 0
+
+Query 98, 0, 0, 0
+
+Query 99, 2, 20, -1.0
+
+Query 100, 2, 20, -51.0
+
+Averages, 1.33, 13.3, -3.875785714285714

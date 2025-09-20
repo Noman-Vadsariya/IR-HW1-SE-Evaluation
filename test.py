@@ -1,4 +1,3 @@
-
 from bs4 import BeautifulSoup
 from time import sleep
 import requests
@@ -10,22 +9,31 @@ import json
 USER_AGENT = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.100 Safari/537.36'}
 
 class SearchEngine:
+    def __init__(self, engine="yahoo"):
+        self.engine = engine
+        if engine == "yahoo":
+            self.engine_url = "https://search.yahoo.com/search?p="
+        elif engine == "duckduckgo":
+            self.engine_url = "https://duckduckgo.com/?q="
+        else:
+            raise ValueError(f"Unsupported engine: {engine}")
 
-    def __init__(self, engine_url):
-        self.engine_url = engine_url
-        
     def search(self, query, doSleep=True):
-        if doSleep: # Prevents loading too many pages too soon
+        if self.engine == "duckduckgo":
+            # Use static HTML endpoint for DuckDuckGo
+            return self.duckduckgo_search(query, doSleep)
+        if doSleep:
             sleep(randint(10, 100))
-
-        temp_url = '+'.join(query.split()) #for adding + between words for the query
-        url = self.engine_url + temp_url #&n=30 for 30 results
+        temp_url = urllib.parse.quote_plus(query)
+        url = self.engine_url + temp_url
         print(url)
-        soup = BeautifulSoup(requests.get(url, headers=USER_AGENT).text, "html.parser")
-        new_results = self.scrape_search_result(soup)
-        return new_results
-    
-    def scrape_search_result(self, soup):
+        response = requests.get(url, headers=USER_AGENT)
+        soup = BeautifulSoup(response.text, "html.parser")
+        if self.engine == "yahoo":
+            return self.scrape_yahoo_result(soup)
+        # For other engines, add logic as needed
+
+    def scrape_yahoo_result(self, soup):
         results = []
         seen = set()
         current_soup = soup
@@ -63,6 +71,13 @@ class SearchEngine:
             response = requests.get(next_url, headers=USER_AGENT)
             current_soup = BeautifulSoup(response.text, "html.parser")
         return results
+
+    def scrape_duckduckgo_result(self, soup):
+        # This method is for the JS-enabled page, which does NOT contain results in the HTML source.
+        # DuckDuckGo results should be scraped from the static HTML endpoint instead.
+        # For correct scraping, use duckduckgo_search and duckduckgo_scrape_search_result below.
+        print("DuckDuckGo JS-enabled page does not contain results in HTML. Use static HTML endpoint.")
+        return []
 
     def bulk_search_results(self, file_path):
         # Save results in chunks of 25 queries to avoid holding all in memory
@@ -108,6 +123,29 @@ class SearchEngine:
             os.remove(temp_file)
         return
 
+    def duckduckgo_search(self, query, doSleep=True):
+        if doSleep:
+            sleep(randint(10, 100))
+        temp_url = urllib.parse.quote_plus(query)
+        url = "https://html.duckduckgo.com/html/?q=" + temp_url
+        print(url)
+        response = requests.get(url, headers=USER_AGENT)
+        soup = BeautifulSoup(response.text, "html.parser")
+        return self.duckduckgo_scrape_search_result(soup)
+
+    def duckduckgo_scrape_search_result(self, soup):
+        results = []
+        seen = set()
+        for a in soup.find_all("a", class_="result__a"):
+            href = a.get("href")
+            if href and href not in seen:
+                results.append(href)
+                seen.add(href)
+            if len(results) == 10:
+                break
+        print(results)
+        return results
+
 class SearchEngineEvaluator:
 
     def url_cleaner(self, url):
@@ -115,9 +153,9 @@ class SearchEngineEvaluator:
         parsed_url = urllib.parse.urlparse(url)
         cleaned_url = f"{parsed_url.scheme}://{parsed_url.netloc}{parsed_url.path}"
         # Strip everything up to and including 'www.' if it exists
-        www_index = cleaned_url.find('://')
+        www_index = cleaned_url.find('www.')
         if www_index != -1:
-            cleaned_url = cleaned_url[www_index + 3:]
+            cleaned_url = cleaned_url[www_index + 4:]
         # Remove trailing slash if present (but not if it's just the domain)
         if cleaned_url.endswith('/') and len(cleaned_url) > 1:
             cleaned_url = cleaned_url.rstrip('/')
@@ -167,7 +205,7 @@ class SearchEngineEvaluator:
         total_rho = 0
         count = 0
 
-        with open('output/hw1.csv', 'w') as f:
+        with open('output/hw2.csv', 'w') as f:
             print("Queries, Overlaps, Percent Overlap, Spearman Coefficient", file=f)
             i=0
             for query in target_data:
@@ -197,10 +235,10 @@ class SearchEngineEvaluator:
 
 #############Driver code############
 print("Google Search Results")
-# SE = SearchEngine("https://search.yahoo.com/search?p=")
+# SE = SearchEngine("duckduckgo")
 Eval = SearchEngineEvaluator()
 
-# SE.bulk_search_results("input/100QueriesSet2.txt")
+# SE.bulk_search_results("input/100QueriesSet2Copy.txt")
 
-Eval.evaluate("input/Google_Result2.json", "output/hw1.json")
-####################################    
+Eval.evaluate("input/Google_Result2.json", "output/hw2.json")
+####################################

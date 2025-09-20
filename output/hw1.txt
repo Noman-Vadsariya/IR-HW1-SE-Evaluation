@@ -2,7 +2,12 @@ Yahoo vs Google (100 Queries)
 ==================================================
 
 - Average percent overlap: 15.8% (1.58 out of 10 results are the same on average)
+
+  This is a low overlap, showing that Yahoo and Google usually return very different sets of results for the same search.
+
 - Average Spearman coefficient: -6.15 (very low, and negative)
+
+  In practical terms: Even when Yahoo and Google share some URLs in their top 10 results,   those URLs usually appear in very different positions, showing poor agreement in how the two engines prioritize results.
 
 ==================================================
 
@@ -11,18 +16,66 @@ Observations:
 - Most queries have 0-2 overlaps; only a few have 4-6 overlaps.
 
 - Even when the same URLs appear, their ranks are often very different, leading to low or negative Spearman coefficients.
+  
   e.g. For "How do you figure sq ft for a house", both engines list Redfin and Zillow, but their positions differ, resulting in a low Spearman coefficient.
 
 - For factual queries, overlap is higher (e.g., Wikipedia, Britannica, official sites), but for subjective or ambiguous queries, overlap drops sharply.
-  e.g. For "What city is the iffel tower", both engines include Wikipedia and Britannica, though order may differ. For "You want to text dirty with your boyfriend what should you say", overlap is very low and the sites are quite different.
+  
+  e.g. 
+  - For "What city is the iffel tower", both engines include Wikipedia and history.com, though order may differ. 
+  
+  - For "You want to text dirty with your boyfriend what should you say", overlap is very low and the sites are quite different.
 
 - Some queries have 0 overlap, indicating very different algorithms or index priorities.
+  
   e.g. For "What is the punishment for vandalism in texas", the top 10 results from Google and Yahoo do not overlap at all.
 
+  Conclusions drawn from the queries and their results:
+  
+  - Queries with zero overlap are often those where the topic is either highly specialized, region-specific, or open to multiple interpretations (e.g., legal penalties, niche technical details, or ambiguous advice).
+  
+  - For these queries, Google tends to return authoritative, official, or well-established sources (e.g., government/legal sites, technical standards, Wikipedia), while Yahoo frequently surfaces a mix of commercial, local, or less formal sites (e.g., law firm blogs, news articles, Q&A forums).
+  
+  - The lack of overlap reflects that Google and Yahoo prioritize different types of sources: Google emphasizes reliability and authority, while Yahoo offers broader diversity, including more ads, local businesses, and user-generated content.
+  
+  - In summary, zero-overlap queries highlight the contrast in search engine philosophy: Google's results are more uniform and reference-driven, Yahoo's are more varied and sometimes less predictable.
+
 - Google results are more consistent and authoritative; Yahoo results are more diverse but sometimes less relevant.
+
   e.g. For "What are the properties of C45 Steel", Google shows technical and standards sites, Yahoo includes more commercial and mixed-content pages.
 
 ==================================================
 
 Summary:
 Yahoo's search results are much less similar to Google's, with low overlap and poor rank correlation. This means Yahoo surfaces a more diverse but less consistent set of results compared to Google's more authoritative and stable rankings. The quantitative metrics (average percent overlap and Spearman coefficient) clearly show that Yahoo and Google produce very different top 10 results for most queries.
+
+Notably, the Spearman coefficients are negative for almost all queries, except for 1-2 cases. This means that even when there is some overlap, the ranking order of shared results is usually very different between Google and Yahoo, indicating poor agreement in how the two engines prioritize results.
+
+
+**********************************************************************************************
+Extra 
+==================================================
+DuckDuckGo vs Google (100 Queries)
+==================================================
+
+- DuckDuckGo's overlap with Google is similar to Yahoo, but the types of results differ. DuckDuckGo tends to surface privacy-focused, independent, and sometimes more niche sites, while Google remains authoritative and reference-driven.
+
+- Average percent overlap and Spearman coefficients are also low, indicating that DuckDuckGo and Google produce very different top 10 results for most queries.
+
+- DuckDuckGo's results are less commercial than Yahoo's, with fewer ads and more direct answers, but still less consistent than Google's.
+
+==================================================
+
+Direct Comparison: Yahoo vs DuckDuckGo vs Google
+==================================================
+
+- Both Yahoo and DuckDuckGo show low overlap and poor rank correlation with Google, but DuckDuckGo's results are generally less commercial and more privacy-oriented than Yahoo's.
+
+- For factual queries, all three engines may surface similar high-authority sources (Wikipedia, official sites), but for ambiguous or subjective queries, Google is more consistent, DuckDuckGo is more privacy-focused, and Yahoo is more commercial/diverse.
+
+- Yahoo tends to include more local businesses, ads, and user-generated content, while DuckDuckGo includes more independent and privacy-focused sites.
+
+- In terms of ranking, Google is the most stable and reference-driven, DuckDuckGo is more   niche and privacy-oriented, and Yahoo is the most varied and commercial.
+
+Summary:
+Yahoo and DuckDuckGo both differ significantly from Google in terms of overlap and ranking. DuckDuckGo is less commercial and more privacy-focused than Yahoo, but both engines show low agreement with Google's top results. For users seeking authoritative, reference-driven results, Google remains the best choice; for diversity and privacy, DuckDuckGo is preferable; for local and commercial variety, Yahoo may be more suitable.
