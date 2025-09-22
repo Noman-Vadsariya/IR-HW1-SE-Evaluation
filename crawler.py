@@ -235,10 +235,10 @@ class SearchEngineEvaluator:
 
 #############Driver code############
 print("Google Search Results")
-# SE = SearchEngine("duckduckgo")
+SE = SearchEngine("duckduckgo")
 Eval = SearchEngineEvaluator()
 
-# SE.bulk_search_results("input/100QueriesSet2Copy.txt")
+SE.bulk_search_results("input/100QueriesSet2Copy.txt")
 
 Eval.evaluate("input/Google_Result2.json", "output/hw2.json")
 ####################################
